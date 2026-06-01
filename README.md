@@ -20,6 +20,7 @@ The default provider is deterministic and requires no API key:
 ```bash
 LLM_PROVIDER=fake
 DATABASE_URL=sqlite+aiosqlite:///./pipeline.db
+MAX_ITERATIONS=8
 ```
 
 To use OpenAI:
@@ -28,6 +29,7 @@ To use OpenAI:
 LLM_PROVIDER=openai
 OPENAI_API_KEY=sk-...
 OPENAI_MODEL=gpt-4o-mini
+MAX_ITERATIONS=8
 ```
 
 ## API
@@ -106,4 +108,3 @@ Covered scenarios:
 - Finalize converges when suggestions disappear.
 - Finalize stops at `max_iterations` if suggestions never disappear.
 - Text versions and audit rows are persisted.
-

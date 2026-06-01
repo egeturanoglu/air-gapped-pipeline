@@ -4,7 +4,8 @@ import pytest
 from sqlalchemy import func, select
 from sqlalchemy.ext.asyncio import async_sessionmaker, create_async_engine
 
-from app.api.pipeline import get_llm
+from app.api.pipeline.index import get_llm
+from app.config import Settings, get_settings
 from app.db import Base, get_session
 from app.main import app
 from app.models import AuditRun, TextVersion
@@ -97,6 +98,27 @@ async def test_finalize_respects_max_iterations(tmp_path):
         await engine.dispose()
 
 
+async def test_finalize_uses_configured_default_max_iterations(tmp_path):
+    client, engine = await make_client_with_provider(
+        tmp_path,
+        provider=NeverConvergingProvider(),
+        settings=Settings(max_iterations=2),
+    )
+    try:
+        tracking_id = await start(client, "idea.")
+
+        response = await client.post(f"/api/v1/pipeline/finalize/{tracking_id}")
+
+        assert response.status_code == 200
+        body = response.json()
+        assert body["iteration_count"] == 2
+        assert "Stopped after max_iterations=2" in body["summary"]
+    finally:
+        await client.aclose()
+        app.dependency_overrides.clear()
+        await engine.dispose()
+
+
 async def test_finalize_persists_versions_and_audits(tmp_path):
     client, engine = await make_client_with_provider(tmp_path)
     try:
@@ -124,7 +146,7 @@ async def start(client, text: str) -> str:
     return response.json()["tracking_id"]
 
 
-async def make_client_with_provider(tmp_path, provider=None):
+async def make_client_with_provider(tmp_path, provider=None, settings=None):
     from httpx import ASGITransport, AsyncClient
 
     from app.services.llm import FakeLLMProvider
@@ -141,6 +163,8 @@ async def make_client_with_provider(tmp_path, provider=None):
 
     app.dependency_overrides[get_session] = override_session
     app.dependency_overrides[get_llm] = lambda: provider or FakeLLMProvider()
+    if settings is not None:
+        app.dependency_overrides[get_settings] = lambda: settings
 
     transport = ASGITransport(app=app)
     return AsyncClient(transport=transport, base_url="http://test"), engine

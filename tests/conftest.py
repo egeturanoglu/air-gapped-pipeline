@@ -4,7 +4,7 @@ import pytest
 from httpx import ASGITransport, AsyncClient
 from sqlalchemy.ext.asyncio import async_sessionmaker, create_async_engine
 
-from app.api.pipeline import get_llm
+from app.api.pipeline.index import get_llm
 from app.db import Base, get_session
 from app.main import app
 from app.services.llm import FakeLLMProvider

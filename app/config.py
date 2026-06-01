@@ -6,6 +6,7 @@ from pydantic_settings import BaseSettings, SettingsConfigDict
 class Settings(BaseSettings):
     database_url: str = "sqlite+aiosqlite:///./pipeline.db"
     llm_provider: str = "fake"
+    max_iterations: int = 8
     openai_api_key: str | None = None
     openai_model: str = "gpt-4o-mini"
 
@@ -15,4 +16,3 @@ class Settings(BaseSettings):
 @lru_cache
 def get_settings() -> Settings:
     return Settings()
-
