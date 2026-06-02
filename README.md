@@ -108,13 +108,13 @@ Example response:
 
 ## What I Observed
 
-With the fake provider, the loop converges quickly because the suggestions are concrete and the polish step satisfies them in one pass. With a real LLM, convergence should still usually be fast for simple ideas, but quality may plateau or drift if the audit prompt is too broad. Stateless refinement is useful because every audit re-judges the latest text from a clean context, but it does not prove the result is better by itself.
+With the fake provider, the loop converges quickly because the suggestions are concrete and the polish step satisfies them in one pass. With a real LLM, convergence is still usually be fast for simple ideas, but quality may plateau or drift if the audit prompt is too broad. Stateless refinement is useful because every audit re-judges the latest text from a clean context, but it does not prove the result is better by itself.
 
 By configuring the env and adding an OPENAI LLM key you can use various other prompts.
 
 ## How To Judge Final Quality
 
-After the pipeline stops, compare the original and final versions with a rubric: clarity, specificity, user benefit, actionability, and concision. For stronger validation, run a blind A/B human review or use a separate evaluator model that never participated in the polish loop. Also track objective signals such as word count, readability, presence of target user, problem, solution, and benefit.
+By using an air-gapped pipeline we can see clear reasults but it is important to note some trade-offs regarding speed, efficiency and cost. Using a pipeline essentially makes +2 llm calls which could increase the cost dirastically. However this cost can be covered by the efficiency as it is easier for llm to process smaller pieces of information like on the pipeline. The basic conclusion would be left to the user after analyzing the trade-offs accordingly. It is also important to note that the prompts shoud be engineered for best results which is an entire other work in itself.
 
 ## Tests
 
