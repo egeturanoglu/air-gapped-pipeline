@@ -4,8 +4,13 @@ from openai import AsyncOpenAI
 
 from app.config import Settings
 from app.services.llm.base import LLMProvider
-from app.services.llm.prompts import AUDIT_PROMPT, POLISH_PROMPT
 from app.services.llm.utils import normalize_whitespace, parse_suggestions
+
+AUDIT_PROMPT = (
+    "Suggest improvements. Return a JSON object with a key suggestions containing "
+    "a list of strings. If no improvements are needed, return an empty list."
+)
+POLISH_PROMPT = "Apply these suggestions to the text. Return only the improved version."
 
 
 class OpenAILLMProvider(LLMProvider):

@@ -1,6 +1,6 @@
 from sqlalchemy.ext.asyncio import AsyncSession
 
-from app.models import AuditRun
+from app.database.models import AuditRun
 from app.services.llm import LLMProvider
 from app.services.pipeline.errors import InvalidLLMResponseError
 from app.services.pipeline.repository import get_latest_text_version, get_pipeline_run
@@ -26,4 +26,3 @@ async def audit_pipeline(
     )
     await session.commit()
     return suggestions
-

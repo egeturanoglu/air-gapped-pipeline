@@ -1,7 +1,7 @@
 from sqlalchemy import Select, desc, select
 from sqlalchemy.ext.asyncio import AsyncSession
 
-from app.models import AuditRun, PipelineRun, TextVersion
+from app.database.models import AuditRun, PipelineRun, TextVersion
 from app.services.pipeline.errors import PipelineNotFoundError
 
 
@@ -48,4 +48,3 @@ async def require_text_version(
     if result is None:
         raise PipelineNotFoundError("Pipeline text version was not found")
     return result
-

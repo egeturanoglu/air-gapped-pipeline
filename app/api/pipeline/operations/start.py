@@ -3,7 +3,7 @@ from typing import Annotated
 from fastapi import APIRouter, Depends
 from sqlalchemy.ext.asyncio import AsyncSession
 
-from app.db import get_session
+from app.database import get_session
 from app.schemas import StartRequest, StartResponse
 from app.services.pipeline import start_pipeline
 
@@ -17,4 +17,3 @@ async def start(
 ) -> StartResponse:
     tracking_id = await start_pipeline(session, payload.text)
     return StartResponse(tracking_id=tracking_id)
-

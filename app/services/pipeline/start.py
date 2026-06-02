@@ -1,6 +1,6 @@
 from sqlalchemy.ext.asyncio import AsyncSession
 
-from app.models import PipelineRun, TextVersion
+from app.database.models import PipelineRun, TextVersion
 from app.services.llm import normalize_whitespace
 
 
@@ -19,4 +19,3 @@ async def start_pipeline(session: AsyncSession, text: str) -> str:
     )
     await session.commit()
     return pipeline_run.tracking_id
-

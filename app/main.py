@@ -4,7 +4,7 @@ from collections.abc import AsyncGenerator
 from fastapi import FastAPI
 
 from app.api.pipeline.index import router as pipeline_router
-from app.db import init_db
+from app.database import init_db
 
 
 @asynccontextmanager

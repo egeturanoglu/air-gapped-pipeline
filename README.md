@@ -32,6 +32,27 @@ OPENAI_MODEL=gpt-4o-mini
 MAX_ITERATIONS=8
 ```
 
+## Project Structure
+
+The code is organized by pipeline operation so each stage can grow independently as prompts, validation, retries, and provider-specific behavior become more complex.
+
+```text
+app/
+  main.py                    # FastAPI app entrypoint
+  api/pipeline/              # HTTP routing for the pipeline
+    index.py                 # Shared router setup and dependencies
+    operations/              # One file per endpoint operation
+  services/pipeline/         # Business logic for each pipeline stage
+  services/llm/              # LLM provider abstraction and implementations
+    providers/               # Fake/OpenAI provider implementations
+  database/                  # SQLAlchemy session setup and ORM models
+  schemas.py                 # Pydantic request/response shapes
+```
+
+`main.py` stays at the root of `app` because it is the application composition layer, not a pipeline API operation. It creates the FastAPI app, runs startup initialization, mounts routers, and exposes health checks. Moving it inside `api/` would make the project look like the whole app is only HTTP routing; keeping it at root leaves room for background jobs, scheduled workers, CLI tasks, or non-API entrypoints later.
+
+`app/database/models.py` contains the SQLAlchemy ORM models, which are the Python definitions of the database tables. The service needs these models to create pipeline runs, store text versions, and persist audit suggestions. Without models, the app would have to use raw SQL or unstructured dictionaries, which would make relationships, queries, and future schema changes harder to maintain.
+
 ## API
 
 ### Start

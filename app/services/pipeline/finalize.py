@@ -1,6 +1,6 @@
 from sqlalchemy.ext.asyncio import AsyncSession
 
-from app.models import TextVersion
+from app.database.models import TextVersion
 from app.services.llm import LLMProvider, normalize_whitespace
 from app.services.pipeline.audit import audit_pipeline
 from app.services.pipeline.repository import (
@@ -44,4 +44,3 @@ async def finalize_pipeline(
     else:
         summary = f"Converged after {iterations} polish iteration(s)."
     return final_text, iterations, summary
-

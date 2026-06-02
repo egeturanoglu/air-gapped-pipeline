@@ -4,7 +4,7 @@ from fastapi import APIRouter, Depends, HTTPException, Path
 from sqlalchemy.ext.asyncio import AsyncSession
 
 from app.api.pipeline.index import get_llm
-from app.db import get_session
+from app.database import get_session
 from app.schemas import AuditResponse
 from app.services.llm import LLMProvider
 from app.services.pipeline import (
@@ -34,4 +34,3 @@ async def audit(
         suggestions=suggestions,
         needs_polish=bool(suggestions),
     )
-

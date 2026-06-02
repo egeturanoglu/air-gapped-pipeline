@@ -6,9 +6,9 @@ from sqlalchemy.ext.asyncio import async_sessionmaker, create_async_engine
 
 from app.api.pipeline.index import get_llm
 from app.config import Settings, get_settings
-from app.db import Base, get_session
+from app.database import Base, get_session
 from app.main import app
-from app.models import AuditRun, TextVersion
+from app.database.models import AuditRun, TextVersion
 from app.services.llm import LLMProvider, normalize_whitespace
 
 
