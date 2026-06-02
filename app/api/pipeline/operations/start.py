@@ -4,7 +4,7 @@ from fastapi import APIRouter, Depends
 from sqlalchemy.ext.asyncio import AsyncSession
 
 from app.database import get_session
-from app.schemas import StartRequest, StartResponse
+from app.database.schemas import StartRequest, StartResponse
 from app.services.pipeline import start_pipeline
 
 router = APIRouter()

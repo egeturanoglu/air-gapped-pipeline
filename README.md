@@ -45,8 +45,8 @@ app/
   services/pipeline/         # Business logic for each pipeline stage
   services/llm/              # LLM provider abstraction and implementations
     providers/               # Fake/OpenAI provider implementations
-  database/                  # SQLAlchemy session setup and ORM models
-  schemas.py                 # Pydantic request/response shapes
+  database/                  # SQLAlchemy session setup, ORM models, and API schemas
+    schemas.py               # Pydantic request/response shapes
 ```
 
 `main.py` stays at the root of `app` because it is the application composition layer, not a pipeline API operation. It creates the FastAPI app, runs startup initialization, mounts routers, and exposes health checks. Moving it inside `api/` would make the project look like the whole app is only HTTP routing; keeping it at root leaves room for background jobs, scheduled workers, CLI tasks, or non-API entrypoints later.
@@ -66,7 +66,7 @@ curl -s -X POST http://127.0.0.1:8000/api/v1/pipeline/start \
 Example response:
 
 ```json
-{"tracking_id":"4f0c17d8-90e3-45af-bc53-9a52e3f6e1e1"}
+{ "tracking_id": "4f0c17d8-90e3-45af-bc53-9a52e3f6e1e1" }
 ```
 
 ### Audit
@@ -109,6 +109,8 @@ Example response:
 ## What I Observed
 
 With the fake provider, the loop converges quickly because the suggestions are concrete and the polish step satisfies them in one pass. With a real LLM, convergence should still usually be fast for simple ideas, but quality may plateau or drift if the audit prompt is too broad. Stateless refinement is useful because every audit re-judges the latest text from a clean context, but it does not prove the result is better by itself.
+
+By configuring the env and adding an OPENAI LLM key you can use various other prompts.
 
 ## How To Judge Final Quality
 

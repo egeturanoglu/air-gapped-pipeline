@@ -6,7 +6,7 @@ from sqlalchemy.ext.asyncio import AsyncSession
 from app.api.pipeline.index import get_llm
 from app.config import Settings, get_settings
 from app.database import get_session
-from app.schemas import FinalizeResponse
+from app.database.schemas import FinalizeResponse
 from app.services.llm import LLMProvider
 from app.services.pipeline import (
     InvalidLLMResponseError,

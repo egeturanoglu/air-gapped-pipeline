@@ -5,7 +5,7 @@ from sqlalchemy.ext.asyncio import AsyncSession
 
 from app.api.pipeline.index import get_llm
 from app.database import get_session
-from app.schemas import AuditResponse
+from app.database.schemas import AuditResponse
 from app.services.llm import LLMProvider
 from app.services.pipeline import (
     InvalidLLMResponseError,

@@ -27,4 +27,3 @@ class FinalizeResponse(BaseModel):
     final_text: str
     iteration_count: int
     summary: str
-
